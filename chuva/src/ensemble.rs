@@ -69,8 +69,8 @@ impl Ensemble {
         let file = netcdf::open(model.as_ref())?;
 
         let precip = file
-            .variable("precip_intensity")
-            .ok_or("Variable precip_intensity doesn't exist")?;
+            .variable("precip_accum")
+            .ok_or("Variable precip_accum doesn't exist")?;
         assert_eq!(4, precip.dimensions().len());
 
         let mut data = vec![0f32; STEPS * HEIGHT * WIDTH];
